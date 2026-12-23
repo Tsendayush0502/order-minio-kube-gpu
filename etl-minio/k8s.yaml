@@ -1,14 +1,3 @@
-# Student Lab Step 1: MySQL Orders -> Parquet -> MinIO
-# Values to update first:
-# 1) MINIO_ENDPOINT: Actual S3 API Service DNS and port
-# 2) The three CHANGE_ME_* values in the Secret: Actual credentials
-# 3) Deployment image: Actual image name after building and pushing
-# The application namespace is default. To change it, update all three metadata.namespace fields.
-# If MySQL is in another namespace, specify the full Service DNS in MYSQL_HOST.
-# Apply: kubectl apply -f order-etl.yaml
-# View logs: kubectl -n default logs -f deployment/order-etl
-# After changing configuration: kubectl -n default rollout restart deployment/order-etl
-
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -16,14 +5,14 @@ metadata:
 data:
   MYSQL_HOST: "mysql.default.svc.cluster.local"
   MYSQL_PORT: "3306"
-  MYSQL_USER: "stud12"
-  MYSQL_DATABASE: "stud12"
+  MYSQL_USER: "stud01"
+  MYSQL_DATABASE: "stud01"
   MYSQL_TABLE: "orders"
   # Example endpoint: Run kubectl get svc -A to check the actual S3 Service, namespace, and port.
   MINIO_ENDPOINT: "https://aistor-server.aistor-server.svc.cluster.local:443"
   MINIO_BUCKET: "warehouse"
-  MINIO_PREFIX: "stud12"
-  CREATE_BUCKET: "true"
+  MINIO_PREFIX: "raw/stud01"
+  CREATE_BUCKET: "false"
 ---
 apiVersion: v1
 kind: Secret
@@ -31,9 +20,9 @@ metadata:
   name: order-etl-secret
 type: Opaque
 stringData:
-  MYSQL_PASSWORD: "stud12"
-  MINIO_ACCESS_KEY: "admin"
-  MINIO_SECRET_KEY: "admin1234"
+  MYSQL_PASSWORD: "stud01"
+  MINIO_ACCESS_KEY: "stud01"
+  MINIO_SECRET_KEY: "00stud01"
 ---
 apiVersion: apps/v1
 kind: Deployment

@@ -1,4 +1,3 @@
-"""대시보드 2.4에서 재사용한 Parquet 조회·검증·최신 주문 메모리 캐시."""
 from __future__ import annotations
 
 import logging
@@ -21,8 +20,6 @@ from botocore.exceptions import ClientError, SSLError
 
 LOG = logging.getLogger("order-dashboard")
 UTC = timezone.utc
-# 원본 주문 시각과 화면 표시를 한국 시간으로 고정합니다.
-# Kubernetes의 DB_TIMEZONE / DISPLAY_TIMEZONE 환경변수보다 이 설정을 우선합니다.
 DB_TIMEZONE = "Asia/Seoul"
 DISPLAY_TIMEZONE = "Asia/Seoul"
 REFRESH_SECONDS = 5
@@ -44,7 +41,6 @@ class Settings:
 
     @classmethod
     def from_env(cls):
-        # HTTPS 자체는 유지. 실습 YAML에서만 인증서 검증을 끄도록 명시.
         verify = os.getenv("MINIO_VERIFY_SSL", "true").lower() != "false"
         ca = os.getenv("MINIO_CA_BUNDLE")
         if verify and ca:

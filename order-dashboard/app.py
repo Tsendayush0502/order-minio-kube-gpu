@@ -1,4 +1,3 @@
-"""MinIO Parquet 주문 분석: Python 3.12, 단일 Uvicorn worker, 5초 갱신."""
 from __future__ import annotations
 
 import logging

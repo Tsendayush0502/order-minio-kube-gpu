@@ -1,12 +1,10 @@
-# 기존 대시보드 30111과 별개인 주문 상담 화면. Ollama와 MinIO 설정을 재사용합니다.
-# 아래 OLLAMA_URL/OLLAMA_MODEL을 현재 Service/namespace 및 설치 모델 태그에 맞추세요.
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: order-chat-config
 data:
   OLLAMA_URL: "http://ollama.default.svc.cluster.local:11434"
-  OLLAMA_MODEL: "gemma3:12b"
+  OLLAMA_MODEL: "gemma4:26b"
   OLLAMA_TIMEOUT: "180"
   MINIO_VERIFY_SSL: "false"
 ---

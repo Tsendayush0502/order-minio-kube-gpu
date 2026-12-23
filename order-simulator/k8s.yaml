@@ -33,13 +33,13 @@ spec:
               value: "3306"
 
             - name: DB_NAME
-              value: "stud12"
+              value: "stud01"
 
             - name: DB_USER
-              value: "stud12"
+              value: "stud01"
 
             - name: DB_PASSWORD
-              value: "stud12"
+              value: "stud01"
 
           resources:
             requests:
