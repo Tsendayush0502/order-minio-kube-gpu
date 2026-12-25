@@ -21,7 +21,7 @@ spec:
 
         - name: order-simulator
 
-          image: yklee2002/order-simulator
+          image: tsendee52/order-simulator
 
           imagePullPolicy: Always
 
@@ -33,13 +33,13 @@ spec:
               value: "3306"
 
             - name: DB_NAME
-              value: "stud01"
+              value: "stud04"
 
             - name: DB_USER
-              value: "stud01"
+              value: "stud04"
 
             - name: DB_PASSWORD
-              value: "stud01"
+              value: "stud04"
 
           resources:
             requests:

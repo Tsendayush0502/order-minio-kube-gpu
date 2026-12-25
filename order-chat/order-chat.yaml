@@ -34,7 +34,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: chat
-          image: yklee2002/order-chat
+          image: tsendee52/order-chat
           imagePullPolicy: Always
           ports:
             - name: http
@@ -109,4 +109,4 @@ spec:
     - name: http
       port: 8000
       targetPort: http
-      nodePort: 30112
+      nodePort: 30178

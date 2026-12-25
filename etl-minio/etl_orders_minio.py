@@ -116,13 +116,13 @@ class OrderETL:
             raise ValueError("MYSQL_TABLE may contain only ASCII letters, digits, and underscores.")
         self.db = dict(
             host=os.getenv("MYSQL_HOST", "mysql"), port=int(os.getenv("MYSQL_PORT", "3306")),
-            user=os.getenv("MYSQL_USER", "root"), password=os.environ["MYSQL_PASSWORD"],
-            database=os.getenv("MYSQL_DATABASE", "orderdb"), charset="utf8mb4",
+            user=os.getenv("MYSQL_USER", "stud04"), password=os.environ["MYSQL_PASSWORD"],
+            database=os.getenv("MYSQL_DATABASE", "stud04"), charset="utf8mb4",
             cursorclass=pymysql.cursors.DictCursor, autocommit=True,
             connect_timeout=5, read_timeout=30, write_timeout=30,
         )
         self.bucket = os.getenv("MINIO_BUCKET", "warehouse")
-        self.prefix = os.getenv("MINIO_PREFIX", "raw/stud01/").strip("/") + "/"
+        self.prefix = os.getenv("MINIO_PREFIX", "raw/stud04/").strip("/") + "/"
         if self.prefix == "/":
             raise ValueError("Specify MINIO_PREFIX.")
         self.checkpoint_key = self.prefix + "_checkpoint/state.json"

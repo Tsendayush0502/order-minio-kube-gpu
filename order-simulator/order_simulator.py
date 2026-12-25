@@ -18,9 +18,9 @@ KST = timezone(timedelta(hours=9))
 
 DB_HOST = os.getenv("DB_HOST", "mysql.default.svc.cluster.local")
 DB_PORT = int(os.getenv("DB_PORT", "3306"))
-DB_NAME = os.getenv("DB_NAME", "orderdb")
-DB_USER = os.getenv("DB_USER", "root")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "root1234")
+DB_NAME = os.getenv("DB_NAME", "stud04")
+DB_USER = os.getenv("DB_USER", "stud04")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "00stud04")
 
 
 # ------------------------------------------------------

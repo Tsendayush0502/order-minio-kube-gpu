@@ -34,7 +34,7 @@ spec:
       # 사설 registry를 사용하는 경우 imagePullSecrets를 지정.
       containers:
         - name: dashboard
-          image: yklee2002/order-dashboard
+          image: tsendee52/order-dashboard
           imagePullPolicy: Always
           ports:
             - name: http
@@ -110,4 +110,4 @@ spec:
     - name: http
       port: 8000
       targetPort: http
-      nodePort: 30111
+      nodePort: 30175

@@ -502,7 +502,7 @@ def create_app(store=None, llm=None, start_poller=True):
         application.state.llm = llm or Ollama(
             client,
             os.getenv("OLLAMA_URL", "http://ollama.default.svc.cluster.local:11434"),
-            os.getenv("OLLAMA_MODEL", "gemma3:12b"),
+            os.getenv("OLLAMA_MODEL", "gemma4:26b"),
         )
 
         if start_poller:

@@ -5,13 +5,13 @@ metadata:
 data:
   MYSQL_HOST: "mysql.default.svc.cluster.local"
   MYSQL_PORT: "3306"
-  MYSQL_USER: "stud01"
-  MYSQL_DATABASE: "stud01"
+  MYSQL_USER: "stud04"
+  MYSQL_DATABASE: "stud04"
   MYSQL_TABLE: "orders"
   # Example endpoint: Run kubectl get svc -A to check the actual S3 Service, namespace, and port.
   MINIO_ENDPOINT: "https://aistor-server.aistor-server.svc.cluster.local:443"
   MINIO_BUCKET: "warehouse"
-  MINIO_PREFIX: "raw/stud01"
+  MINIO_PREFIX: "raw/stud04"
   CREATE_BUCKET: "false"
 ---
 apiVersion: v1
@@ -20,9 +20,9 @@ metadata:
   name: order-etl-secret
 type: Opaque
 stringData:
-  MYSQL_PASSWORD: "stud01"
-  MINIO_ACCESS_KEY: "stud01"
-  MINIO_SECRET_KEY: "00stud01"
+  MYSQL_PASSWORD: "stud04"
+  MINIO_ACCESS_KEY: "stud04"
+  MINIO_SECRET_KEY: "00stud04"
 ---
 apiVersion: apps/v1
 kind: Deployment
