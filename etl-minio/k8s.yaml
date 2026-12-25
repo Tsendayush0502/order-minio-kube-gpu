@@ -53,7 +53,7 @@ spec:
       #   - name: registry-credentials
       containers:
         - name: etl
-          image: "yklee2002/etl-minio"
+          image: "tsendee52/etl-minio"
           imagePullPolicy: Always
           command: ["python", "-u", "/app/etl_orders_minio.py"]
           envFrom:
